@@ -14,7 +14,7 @@ End-to-end data science project analyzing ~5,000 customer records to predict chu
 
 ## Overview
 
-Zephyr Retail Solutions is a subscription-based retail business facing volatile monthly churn and inconsistent customer spending. This project builds a complete, reproducible analytics pipeline — from raw data quality assessment through statistical testing to two production-ready machine learning models — that answers six core business questions:
+Zephyr Retail Solutions is a subscription-based retail business facing volatile monthly churn and inconsistent customer spending. This project builds a complete analytics workflow — from raw data quality assessment through statistical testing to two evaluated machine learning models — that answers six core business questions:
 
 1. Which customers are most likely to churn?
 2. Which factors influence churn?
@@ -89,6 +89,10 @@ The raw file contains realistic data quality issues — duplicate records, incon
 
 > Churn occurs in only ~4–5% of customers in this dataset. Because of this imbalance, the model is trained with `class_weight='balanced'` and is deliberately tuned to prioritize **Recall** over raw Accuracy — for an early-warning system, missing a true churner is far costlier than an unnecessary retention offer. The notebook documents this trade-off explicitly and shows how the decision threshold can be adjusted if Zephyr's retention outreach cost structure changes.
 
+> **Validation note:** The notebook now places preprocessing inside the cross-validation and learning-curve pipelines so scaling and encoding are refitted within each training fold. The previously displayed mean CV AUC of 0.8084 is withdrawn because it was calculated after preprocessing had been fitted before the folds. Re-run the notebook to obtain corrected CV results. The reported 80/20 holdout metrics above are unchanged.
+
+> **Dataset provenance:** The repository does not currently document an external source for this portfolio dataset. Treat the results as an illustrative case study, not as representative evidence about a named retailer.
+
 **CLV Model — Multiple Linear Regression**
 
 | Metric | Value |
@@ -109,8 +113,8 @@ The raw file contains realistic data quality issues — duplicate records, incon
 
 ### Option 2 — Local Jupyter
 ```bash
-git clone https://github.com/<MithuNur>/zephyr-retail-churn-clv-analysis.git
-cd zephyr-retail-churn-clv-analysis
+git clone https://github.com/NurMithu/Zephyr_Retail_Churn_CLV_Analysis.git
+cd Zephyr_Retail_Churn_CLV_Analysis
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

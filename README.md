@@ -148,4 +148,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-<p align="center"><i>Built as an end-to-end analytics case study — from raw, messy customer data to validated, business-ready predictive models.</i></p>
+<p align="center"><i>Built as an end-to-end portfolio case study — from data-quality assessment to evaluated baseline models and documented business hypotheses.</i></p>

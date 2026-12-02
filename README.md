@@ -1,6 +1,6 @@
 # Zephyr Retail Solutions — Customer Churn Prediction & Customer Lifetime Value Analysis
 
-End-to-end data science project analyzing ~5,000 customer records to predict churn, estimate customer lifetime value (CLV), and translate the findings into prioritized business recommendations.
+Illustrative analytics case study using ~5,000 customer records to explore churn classification, historical customer spending, and evidence-led retention questions.
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white">
@@ -76,32 +76,22 @@ The raw file contains realistic data quality issues — duplicate records, incon
 | 14 | Business Insights Dashboard — executive summary visuals |
 | 15 | Business Recommendations — retention, revenue, marketing, service, pricing |
 
-## Key Results
+## Validation Status and Interpretation
 
-**Churn Model — Logistic Regression (class-balanced)**
+**Important: the current model metrics are withdrawn pending a corrected rerun.** An audit found that missing `Rating_Score` values were imputed using medians grouped by the `Churn` target before the train/test split. This lets the target label influence a predictor's imputed values and contaminates both holdout evaluation and cross-validation. The scaling and encoding pipeline is fold-aware, but that does not undo the earlier target-informed imputation.
 
-| Metric | Value |
-|---|---|
-| ROC AUC | 0.789 |
-| Recall | 0.61 |
-| Precision | 0.11 |
-| Accuracy | 0.76 |
+The notebook now replaces target-grouped rating imputation with a target-independent median. However, the remaining income and rating imputation is still performed before the split. A fully valid rerun must move all learned imputation into the training pipeline (and each cross-validation fold), then regenerate the holdout metrics and saved notebook outputs. Until that is done, do not quote the earlier ROC AUC, precision, recall, R², RMSE or MAE as validated performance.
 
-> Churn occurs in only ~4–5% of customers in this dataset. Because of this imbalance, the model is trained with `class_weight='balanced'` and is deliberately tuned to prioritize **Recall** over raw Accuracy — for an early-warning system, missing a true churner is far costlier than an unnecessary retention offer. The notebook documents this trade-off explicitly and shows how the decision threshold can be adjusted if Zephyr's retention outreach cost structure changes.
+The raw CSV contains 5,015 rows and 218 churn labels (4.35%). This is a highly imbalanced classification problem; accuracy alone would be misleading.
 
-> **Validation note:** The notebook now places preprocessing inside the cross-validation and learning-curve pipelines so scaling and encoding are refitted within each training fold. The previously displayed mean CV AUC of 0.8084 is withdrawn because it was calculated after preprocessing had been fitted before the folds. Re-run the notebook to obtain corrected CV results. The reported 80/20 holdout metrics above are unchanged.
+### What the analysis can and cannot establish
 
-> **Dataset provenance:** The repository does not currently document an external source for this portfolio dataset. Treat the results as an illustrative case study, not as representative evidence about a named retailer.
+- The churn model is an exploratory classification exercise on a cross-sectional dataset. There are no event dates or documented prediction timestamps, so the analysis does not establish that customers can be identified before they churn.
+- `Total_Spend` is cumulative spend to date. The regression target is a historical spend proxy, **not forward-looking customer lifetime value**.
+- The dataset's external source, collection process and usage rights are not documented. Zephyr Retail Solutions is therefore an illustrative business scenario, not a verified client engagement or evidence about a named retailer.
+- Observed relationships between support contacts, satisfaction, tenure, spend and churn are associations. They do not establish causes or prove that retention offers will create incremental profit.
 
-**CLV Model — Multiple Linear Regression**
-
-| Metric | Value |
-|---|---|
-| R² | 0.455 |
-| RMSE | 483.4 |
-| MAE | 384.0 |
-
-**Top drivers identified across correlation, mutual information, RFE, and Random Forest importance:** `Customer_Service_Calls`, `Rating_Score`, `Months_Subscribed`, and `Total_Spend` consistently emerge as the strongest predictors of both churn and spend.
+A defensible next version needs documented data provenance, an explicit observation date and outcome horizon, predictors measured before the outcome, train-only/fold-local imputation, temporal validation where dates become available, and a controlled retention experiment before claiming business impact.
 
 ## How to Run
 

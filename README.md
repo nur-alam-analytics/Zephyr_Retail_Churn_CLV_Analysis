@@ -126,14 +126,16 @@ Run all cells top to bottom — no manual edits are required beyond confirming t
 
 `pandas` · `numpy` · `matplotlib` · `seaborn` · `scipy` · `statsmodels` · `scikit-learn` · `Jupyter`
 
-## Business Recommendations (Summary)
+## Decision Implications & Validation Priorities
 
-- **Deploy the churn model as a monthly scoring system**, routing high-probability customers to a proactive customer-success queue.
-- **Treat customer service friction as a leading indicator**: 2+ service calls in a short window should auto-trigger a satisfaction check-in.
-- **Invest in early-tenure retention** (first 6–12 months), since tenure is the strongest protective factor against churn and the strongest positive driver of spend.
-- **Prioritize retention spend using a churn-probability × customer-value matrix** rather than blanket discounting.
+The analysis suggests several questions a retention team could investigate. These are hypotheses for further validation, not tested interventions or deployment instructions:
 
-Full detail, including marketing, pricing, and future-work recommendations, is in Module 15 of the notebook.
+- **Review churn alerts with customer context.** At the reported 0.5 threshold, precision is 0.11, so most flagged customers are not churn cases in the holdout. A team would need to assess alert volume, review capacity and the cost of false positives before choosing an operating threshold.
+- **Investigate service friction.** Customer-service contacts are among the stronger recorded predictors. Review the nature and timing of those contacts before deciding whether a follow-up process is appropriate; the association does not establish that contacts cause churn.
+- **Examine early-tenure patterns.** Tenure is associated with churn and historical spend in this dataset. Cohort analysis on a documented, representative customer population would be needed before designing a first-year retention programme.
+- **Evaluate customer value cautiously.** The spend model explains part of the variation in historical spend (R² 0.455). Total spend is a historical proxy, not a forward-looking CLV forecast or a measure of incremental value.
+
+Before operational use, validate the data source and definitions, test the model on a genuinely independent and representative period, assess calibration and threshold performance, and run controlled experiments to measure whether any retention action creates incremental benefit.
 
 ## Limitations & Future Work
 

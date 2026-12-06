@@ -37,7 +37,7 @@
   "cv_roc_auc_std": 0.0243363277,
   "cv_average_precision_mean": 0.2553594434,
   "cv_average_precision_std": 0.0496753561,
-  "workflow_run": "https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47623389678",
-  "source_commit": "44479d856372c485d0a66ff4417cae3c646d4ad4",
+  "workflow_run": 47623889921,
+  "source_commit": "fdbfe73820e7caa153ea5faa7b9f35ad62f76e54",
   "interpretation": "Exploratory cross-sectional classification only; no prediction timestamp or outcome horizon is documented. Not validated for prospective or production use."
 }

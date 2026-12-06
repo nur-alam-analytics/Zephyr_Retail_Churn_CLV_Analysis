@@ -21,7 +21,7 @@ The notebook reports ROC-AUC, average precision, precision/recall, F1, balanced 
 
 ## Latest executed results
 
-The notebook was executed successfully in [GitHub Actions](https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47618737633). The class-weighted Logistic Regression model was selected over the Random Forest challenger using training-fold average precision.
+The notebook was executed successfully in [GitHub Actions](https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47623389678). The class-weighted Logistic Regression model was selected over the Random Forest challenger using training-fold average precision.
 
 | Holdout measure | Result |
 |---|---:|

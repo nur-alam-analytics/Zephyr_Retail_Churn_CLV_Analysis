@@ -1,7 +1,7 @@
 # Customer Churn Model Validation Report
 
-**Execution:** GitHub Actions, run [#4](https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47618349462)  
-**Source commit:** `2aa7be37d85580ca94fed16b908f6f9bd973ffb7`  
+**Execution:** GitHub Actions, run [#7](https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47618737633)  
+**Source commit:** `c7dca5778f12d47daf14328ba03514d0326a21ff`  
 **Dataset:** 5,000 records after duplicate removal; 218 recorded churn labels (4.35%)  
 **Split:** stratified 80/20; 4,000 training records and 1,000 untouched holdout records  
 **Random state:** 42

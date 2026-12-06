@@ -22,7 +22,7 @@
       "sd_cv_average_precision": 0.0258
     }
   ],
-  "training_selected_threshold": 0.7198728835,
+  "training_selected_threshold": 0.7198728835378829,
   "holdout_roc_auc": 0.7842573222,
   "holdout_average_precision": 0.2830716928,
   "holdout_precision_at_threshold": 0.2325581395,
@@ -37,7 +37,7 @@
   "cv_roc_auc_std": 0.0243363277,
   "cv_average_precision_mean": 0.2553594434,
   "cv_average_precision_std": 0.0496753561,
-  "workflow_run": "https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47618349462",
-  "source_commit": "2aa7be37d85580ca94fed16b908f6f9bd973ffb7",
+  "workflow_run": "https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47618737633",
+  "source_commit": "c7dca5778f12d47daf14328ba03514d0326a21ff",
   "interpretation": "Exploratory cross-sectional classification only; no prediction timestamp or outcome horizon is documented. Not validated for prospective or production use."
 }

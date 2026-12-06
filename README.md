@@ -13,7 +13,7 @@ An end-to-end, reproducible portfolio case study demonstrating data-quality asse
 
 ## Executive overview
 
-The project examines a customer snapshot containing 5,015 raw rows and 218 churn labels (4.35%). It combines structured data-quality checks, exploratory customer analysis and an interpretable Logistic Regression baseline.
+The project examines a customer snapshot containing 5,015 raw rows and 218 churn labels (4.35%). It combines structured data-quality checks, exploratory customer analysis and a training-fold comparison of an interpretable Logistic Regression baseline against a class-weighted Random Forest challenger.
 
 The modeling workflow has been rebuilt so that median/mode imputation, scaling and categorical encoding are learned only from training records and independently refitted inside each cross-validation fold. The holdout threshold is selected from out-of-fold training scores, not optimized against holdout outcomes.
 
@@ -64,9 +64,9 @@ The notebook identifies duplicate records, duplicate customer IDs, missing ratin
 - Refit the full preprocessing-and-model pipeline independently in each stratified cross-validation fold.
 
 ### 3. Model evaluation
-- Interpretable class-weighted Logistic Regression baseline.
+- Class-weighted Logistic Regression and Random Forest compared using five-fold cross-validation on training records only.
+- Candidate selected by mean cross-validated average precision, before the holdout is evaluated.
 - Stratified 80/20 train/holdout split.
-- Five-fold cross-validation on training records only.
 - Threshold selected from out-of-fold training probabilities for an illustrative 10% review-capacity scenario.
 - Untouched holdout evaluation using ROC-AUC, average precision, precision, recall, F1 and balanced accuracy.
 - Top-decile precision, churn capture and lift compared with holdout churn prevalence.

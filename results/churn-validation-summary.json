@@ -1,0 +1,43 @@
+{
+  "dataset_rows_after_deduplication": 5000,
+  "training_rows": 4000,
+  "holdout_rows": 1000,
+  "training_churn_rate": 0.0435,
+  "holdout_churn_rate": 0.044,
+  "review_capacity_assumption": 0.1,
+  "selected_model": "Logistic Regression (class-weighted)",
+  "model_comparison_cv": [
+    {
+      "model": "Logistic Regression (class-weighted)",
+      "mean_cv_roc_auc": 0.8105,
+      "sd_cv_roc_auc": 0.0243,
+      "mean_cv_average_precision": 0.2554,
+      "sd_cv_average_precision": 0.0497
+    },
+    {
+      "model": "Random Forest (class-weighted)",
+      "mean_cv_roc_auc": 0.7952,
+      "sd_cv_roc_auc": 0.0252,
+      "mean_cv_average_precision": 0.1865,
+      "sd_cv_average_precision": 0.0258
+    }
+  ],
+  "training_selected_threshold": 0.7198728835,
+  "holdout_roc_auc": 0.7842573222,
+  "holdout_average_precision": 0.2830716928,
+  "holdout_precision_at_threshold": 0.2325581395,
+  "holdout_recall_at_threshold": 0.4545454545,
+  "holdout_f1_at_threshold": 0.3076923077,
+  "holdout_balanced_accuracy": 0.6927538988,
+  "holdout_precision_top_10_percent": 0.2,
+  "holdout_recall_top_10_percent": 0.4545454545,
+  "holdout_lift_top_10_percent": 4.5454545455,
+  "holdout_alert_rate": 0.086,
+  "cv_roc_auc_mean": 0.810493358,
+  "cv_roc_auc_std": 0.0243363277,
+  "cv_average_precision_mean": 0.2553594434,
+  "cv_average_precision_std": 0.0496753561,
+  "workflow_run": "https://github.com/nur-alam-analytics/Zephyr_Retail_Churn_CLV_Analysis/actions/runs/47618349462",
+  "source_commit": "2aa7be37d85580ca94fed16b908f6f9bd973ffb7",
+  "interpretation": "Exploratory cross-sectional classification only; no prediction timestamp or outcome horizon is documented. Not validated for prospective or production use."
+}
